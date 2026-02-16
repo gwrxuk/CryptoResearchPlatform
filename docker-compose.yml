@@ -1,0 +1,37 @@
+services:
+  crypto-research:
+    build: .
+    image: crypto-economics-research:latest
+    container_name: crypto-research
+    volumes:
+      - .:/app
+      - ./outputs:/app/outputs
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    stdin_open: true
+    tty: true
+    profiles:
+      - default
+
+  # Jupyter notebook for interactive analysis
+  jupyter:
+    build: .
+    image: crypto-economics-research:latest
+    container_name: crypto-jupyter
+    command: jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./outputs:/app/outputs
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+    profiles:
+      - jupyter

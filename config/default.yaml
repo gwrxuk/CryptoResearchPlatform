@@ -1,0 +1,31 @@
+# Default configuration for Crypto Economics & Trading Research Platform
+
+simulation:
+  monte_carlo:
+    n_paths: 10000
+    n_steps: 252
+    mu: 0.15
+    sigma: 0.5
+
+trading:
+  backtest:
+    initial_capital: 100000
+    commission_pct: 0.001
+  strategies:
+    ma_crossover:
+      fast_period: 10
+      slow_period: 30
+    mean_reversion:
+      lookback: 20
+      entry_z: 2.0
+      exit_z: 0.5
+
+optimization:
+  n_trials: 100
+  sampler: tpe
+
+mechanisms:
+  staking:
+    base_apr: 5.0
+    max_apr: 20.0
+    decay_rate: 0.5
